@@ -1,0 +1,270 @@
+{
+  "protocol": "PA2 fixed-50 B1 v1.0",
+  "base_sha": "c217bd129208d07b64095c9d798196b164fcd240",
+  "fixture_sha256": "f679377c396f4f522668ea63d72430032db6e2e798f7d7b1a8d7719c3763d558",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.12.10",
+  "dataset": "synthetic; no relevance judgments",
+  "profiles": 10,
+  "candidates_per_profile": 50,
+  "warmup_per_profile": 1,
+  "timed_repeats_per_profile": 5,
+  "p50_ms": 0.36025,
+  "p95_ms": 0.5754149999999999,
+  "limit_ms": 500,
+  "passed": true,
+  "deterministic": true,
+  "samples": [
+    {
+      "profile_id": "P01",
+      "repeat": 1,
+      "elapsed_ms": 0.3558
+    },
+    {
+      "profile_id": "P01",
+      "repeat": 2,
+      "elapsed_ms": 0.6699
+    },
+    {
+      "profile_id": "P01",
+      "repeat": 3,
+      "elapsed_ms": 0.5841
+    },
+    {
+      "profile_id": "P01",
+      "repeat": 4,
+      "elapsed_ms": 0.389
+    },
+    {
+      "profile_id": "P01",
+      "repeat": 5,
+      "elapsed_ms": 0.4445
+    },
+    {
+      "profile_id": "P02",
+      "repeat": 1,
+      "elapsed_ms": 0.4959
+    },
+    {
+      "profile_id": "P02",
+      "repeat": 2,
+      "elapsed_ms": 0.3638
+    },
+    {
+      "profile_id": "P02",
+      "repeat": 3,
+      "elapsed_ms": 0.3624
+    },
+    {
+      "profile_id": "P02",
+      "repeat": 4,
+      "elapsed_ms": 0.401
+    },
+    {
+      "profile_id": "P02",
+      "repeat": 5,
+      "elapsed_ms": 0.3727
+    },
+    {
+      "profile_id": "P03",
+      "repeat": 1,
+      "elapsed_ms": 0.3511
+    },
+    {
+      "profile_id": "P03",
+      "repeat": 2,
+      "elapsed_ms": 0.3445
+    },
+    {
+      "profile_id": "P03",
+      "repeat": 3,
+      "elapsed_ms": 0.3461
+    },
+    {
+      "profile_id": "P03",
+      "repeat": 4,
+      "elapsed_ms": 0.349
+    },
+    {
+      "profile_id": "P03",
+      "repeat": 5,
+      "elapsed_ms": 0.3461
+    },
+    {
+      "profile_id": "P04",
+      "repeat": 1,
+      "elapsed_ms": 0.4085
+    },
+    {
+      "profile_id": "P04",
+      "repeat": 2,
+      "elapsed_ms": 0.3822
+    },
+    {
+      "profile_id": "P04",
+      "repeat": 3,
+      "elapsed_ms": 0.5029
+    },
+    {
+      "profile_id": "P04",
+      "repeat": 4,
+      "elapsed_ms": 0.4028
+    },
+    {
+      "profile_id": "P04",
+      "repeat": 5,
+      "elapsed_ms": 0.4066
+    },
+    {
+      "profile_id": "P05",
+      "repeat": 1,
+      "elapsed_ms": 0.3887
+    },
+    {
+      "profile_id": "P05",
+      "repeat": 2,
+      "elapsed_ms": 0.3574
+    },
+    {
+      "profile_id": "P05",
+      "repeat": 3,
+      "elapsed_ms": 0.3457
+    },
+    {
+      "profile_id": "P05",
+      "repeat": 4,
+      "elapsed_ms": 0.3455
+    },
+    {
+      "profile_id": "P05",
+      "repeat": 5,
+      "elapsed_ms": 0.347
+    },
+    {
+      "profile_id": "P06",
+      "repeat": 1,
+      "elapsed_ms": 0.3544
+    },
+    {
+      "profile_id": "P06",
+      "repeat": 2,
+      "elapsed_ms": 0.3456
+    },
+    {
+      "profile_id": "P06",
+      "repeat": 3,
+      "elapsed_ms": 0.3428
+    },
+    {
+      "profile_id": "P06",
+      "repeat": 4,
+      "elapsed_ms": 0.3414
+    },
+    {
+      "profile_id": "P06",
+      "repeat": 5,
+      "elapsed_ms": 0.3462
+    },
+    {
+      "profile_id": "P07",
+      "repeat": 1,
+      "elapsed_ms": 0.5854
+    },
+    {
+      "profile_id": "P07",
+      "repeat": 2,
+      "elapsed_ms": 0.3602
+    },
+    {
+      "profile_id": "P07",
+      "repeat": 3,
+      "elapsed_ms": 0.3603
+    },
+    {
+      "profile_id": "P07",
+      "repeat": 4,
+      "elapsed_ms": 0.3473
+    },
+    {
+      "profile_id": "P07",
+      "repeat": 5,
+      "elapsed_ms": 0.3435
+    },
+    {
+      "profile_id": "P08",
+      "repeat": 1,
+      "elapsed_ms": 0.3439
+    },
+    {
+      "profile_id": "P08",
+      "repeat": 2,
+      "elapsed_ms": 0.3429
+    },
+    {
+      "profile_id": "P08",
+      "repeat": 3,
+      "elapsed_ms": 0.3746
+    },
+    {
+      "profile_id": "P08",
+      "repeat": 4,
+      "elapsed_ms": 0.3667
+    },
+    {
+      "profile_id": "P08",
+      "repeat": 5,
+      "elapsed_ms": 0.4195
+    },
+    {
+      "profile_id": "P09",
+      "repeat": 1,
+      "elapsed_ms": 0.3486
+    },
+    {
+      "profile_id": "P09",
+      "repeat": 2,
+      "elapsed_ms": 0.3523
+    },
+    {
+      "profile_id": "P09",
+      "repeat": 3,
+      "elapsed_ms": 0.3417
+    },
+    {
+      "profile_id": "P09",
+      "repeat": 4,
+      "elapsed_ms": 0.3421
+    },
+    {
+      "profile_id": "P09",
+      "repeat": 5,
+      "elapsed_ms": 0.3581
+    },
+    {
+      "profile_id": "P10",
+      "repeat": 1,
+      "elapsed_ms": 0.423
+    },
+    {
+      "profile_id": "P10",
+      "repeat": 2,
+      "elapsed_ms": 0.5256
+    },
+    {
+      "profile_id": "P10",
+      "repeat": 3,
+      "elapsed_ms": 0.5648
+    },
+    {
+      "profile_id": "P10",
+      "repeat": 4,
+      "elapsed_ms": 0.4061
+    },
+    {
+      "profile_id": "P10",
+      "repeat": 5,
+      "elapsed_ms": 0.4046
+    }
+  ]
+}

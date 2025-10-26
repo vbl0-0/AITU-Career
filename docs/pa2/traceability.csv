@@ -1,0 +1,11 @@
+﻿Req,Task,Component,Test,Input / scenario,Expected,PA2 status
+FR-01,PA2-01,Identity / API,AT-01,"Sign in, then GET /profile. Repeat anonymously.","200 for owner, 401 for anonymous.",Planned
+FR-02,PA2-02,Profile / DB,AT-02,Save an existing catalogue item at levels 1 and 2. Try level 4.,Stored values and revision change. 422 for invalid level.,Core edit exercised by AT-05; boundary planned
+FR-03,PA2-03,Vacancy API / DB,AT-03,"List open jobs, open one by ID, then request a new match for a closed job.",Active job detail returned. Closed match rejected with 409.,Active selection exercised; closed case planned
+FR-04,PA2-04,B1 scorer,AT-04,"Ten fixed cases include aliases, no requirements, ties and a 60% case.","Expected scores, evidence groups and tie order.","Pass, 10 cases"
+FR-05,PA2-05,Match snapshots / DB,AT-05,"Analyse, change an existing skill level from 1 to 2, query old result, reanalyse.",Old result stale. New result fresh with updated score and explanation.,"Pass, one real-DB slice"
+FR-06,PA2-06,Admin API / DB,AT-06,Submit the same valid catalogue/vacancy edit as graduate and admin.,"Graduate denied, admin edit persisted.",Planned
+NFR-01,PA2-07,B1 ranking runner,AT-07,"Rank 50 cases for each of ten profiles, one warm-up plus five repeats.",Stable order and p95 at most 500 ms.,"Pass, fixed-50 PoC"
+NFR-02,PA2-08,Ownership checks,AT-08,Two synthetic graduates. Fetch the first graduate's result using the second.,404 and no result body containing first user's data.,Planned PA2 verification
+NFR-03,PA2-09,Data workflow / export,AT-09,Inspect the source-and-evidence bundle and the data freeze checklist.,"No contact fields, identity map, raw responses or secrets in public artifacts.",Checklist defined; real study pending
+NFR-04,PA2-10,Dependencies / runner,AT-10,Apply overlay to pinned base and execute reproduction commands.,Benchmark JSON and passing functional tests emitted.,Verified locally; external recheck planned

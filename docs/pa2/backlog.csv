@@ -1,0 +1,11 @@
+﻿ID,Week,Priority,Req / test,Hours,Dependencies,Acceptance,Owner,Board state
+PA2-01,W5,Must,FR-01 / AT-01,4,—,Authenticate and show only the current profile.,Kozhabek Ayadil,Local proposal
+PA2-02,W5,Must,FR-02 / AT-02,6,PA2-01,Edit a skill and preserve revision and validation.,Kozhabek Ayadil,Local proposal
+PA2-03,W5,Must,FR-03 / AT-03,5,PA2-01,Open an active vacancy and verify closed-state handling.,Kozhabek Ayadil,Local proposal
+PA2-04,W5,Must,FR-04 / AT-04,4,"PA2-02, PA2-03","Display score, evidence and gap actions; rerun ten fixtures.",Kozhabek Ayadil,Local proposal
+PA2-05,W5,Must,FR-05 / AT-05,3,PA2-04,Demonstrate stale history and fresh calculation.,Kozhabek Ayadil,Local proposal
+PA2-06,W6,Should,FR-06 / AT-06,9,PA2-03,Verify admin-only catalogue and vacancy maintenance.,Kozhabek Ayadil,Local proposal
+PA2-07,W4,Must,NFR-01 / AT-07,8,PA1 threshold,Run 50-vacancy PoC and preserve raw timings.,Kozhabek Ayadil,Local proposal
+PA2-08,W6,Must,NFR-02 / AT-08,7,PA2-05,Verify access boundaries on the integrated workflow.,Kozhabek Ayadil,Local proposal
+PA2-09,W7–8,Must,NFR-03 / AT-09,26,"Approval, assessors",Freeze de-identified study input or record missing dependencies.,Kozhabek Ayadil,Local proposal
+PA2-10,W6,Must,NFR-04 / AT-10,7,"PA2-05, PA2-07","Add CI check, reproduction notes, review and release evidence.",Kozhabek Ayadil,Local proposal

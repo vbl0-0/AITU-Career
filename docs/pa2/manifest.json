@@ -1,0 +1,20 @@
+{
+  "deliverable_version": "PA2-local-v1",
+  "base_revision": "c217bd129208d07b64095c9d798196b164fcd240",
+  "files": {
+    "backend/pa2/vertical_slice.py": "48870fc1f4baf203655766029df202f7ce8eab1d5dcdd50fc443d62d1d18ee0d",
+    "backend/pa2/workload.py": "ed4f6bb71b4dd8a506429e1116cca30a31b4be162bf03e862424faaa8908b173",
+    "backend/tests/test_pa2_poc.py": "4287b3554c4062487791db5821eee9e2abcdd78fe258ea068ae2871e639937f2",
+    "backend/tests/test_pa2_vertical_slice.py": "02c7a6bfd02b1afc519ca260dafc1c8954d086d43376ce457c16944710e8dd99",
+    "docs/pa2/ai-log.md": "c26c3d082d8b8bae9cf891d1ebed3c11e1bd64bf16ed6cd0134ebf06886def99",
+    "docs/pa2/backlog.csv": "10a7deaadf12e3a73c3ae876cf06abc4bc67f3f09837ef734469c17aa0389cbe",
+    "docs/pa2/decisions.md": "1bb33bebd934890ca9a2320f73d4e74a4a9367486b5d5e49db091f977e9c1919",
+    "docs/pa2/evidence/fixed-50.json": "bb4d6ac65b05af02765cda8f7e8c77535d4d7b7e299874f602beedc53a02b701",
+    "docs/pa2/evidence/pytest.xml": "0bcf6b55a22a5db9fa0ea42151eea8b3196e17e9d6f759be1e94fbb6d1049d5e",
+    "docs/pa2/evidence/test-summary.txt": "c384ddbac770358099b1e8ee50eeda9b9c98943eacfb831f8960565c5cb1425e",
+    "docs/pa2/protocol.md": "fb5718c85ff1088110e8ffeb25c1ab654829af9555bf16480c33769d246faa71",
+    "docs/pa2/README.md": "622e14584c2d738c02528072f7c5e880e9dab44f9f8da671907c7f9664c16a56",
+    "docs/pa2/risk-register.csv": "204c67902b3125663b854c86218c01ceee474c122a230167b2577d62b8357b3d",
+    "docs/pa2/traceability.csv": "0841edc9b9ec6cd9a79b6c01288f8e8fe879d17f0278a3a378b7464d43476262"
+  }
+}
