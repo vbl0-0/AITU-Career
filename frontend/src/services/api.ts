@@ -7,7 +7,7 @@ export function setToken(token: string | null) { accessToken = token; }
 
 async function request(url: string, options: RequestInit) {
   try { return await fetch(url, options); }
-  catch (error) { throw new Error(error instanceof DOMException && error.name === 'TimeoutError' ? 'errors.timeout' : 'errors.network'); }
+  catch (error) { throw new Error(error instanceof DOMException && error.name === 'TimeoutError' ? 'errors.timeout' : 'errors.network', { cause: error }); }
 }
 
 export async function refreshSession() {

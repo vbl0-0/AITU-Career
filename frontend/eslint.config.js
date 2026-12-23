@@ -13,10 +13,9 @@ export default tseslint.config(
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      // Existing debt (59 `any`, 1 uncaught cause in api.ts) is reported, not hidden.
-      // Raise both to 'error' once the typed API models land (core-flow hardening issue).
+      // Existing debt (59 `any`) is reported, not hidden.
+      // Raise to 'error' once the typed API models land.
       '@typescript-eslint/no-explicit-any': 'warn',
-      'preserve-caught-error': 'warn',
     },
   },
   {
