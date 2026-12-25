@@ -14,3 +14,95 @@
 /* Existing class names that are also Tailwind utilities: never generate these. */
 @source not inline('outline');
 @source not inline('ring');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme tokens. The dark class on <html> selects the dark set (see useTheme). */
+:root {
+  color-scheme: light;
+  --background: #f3f4f6;
+  --foreground: #111113;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --popover: #ffffff;
+  --popover-foreground: #111113;
+  --primary: #1f74c9;
+  --primary-hover: #1966b3;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f1f4;
+  --secondary-foreground: #18181b;
+  --muted: #f0f1f4;
+  --muted-foreground: #63646c;
+  --accent: #eef0f3;
+  --accent-foreground: #111113;
+  --destructive: #d23f3f;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fdecec;
+  --success: #e3f5ea;
+  --success-foreground: #19693a;
+  --warning: #fcf1d8;
+  --warning-foreground: #87570a;
+  --info: #e3f0fc;
+  --border: #e6e7eb;
+  --input: #dfe1e6;
+  --ring: #1f74c9;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c0c0e;
+  --foreground: #ececef;
+  --card: #161618;
+  --card-foreground: #ececef;
+  --popover: #1b1b1e;
+  --popover-foreground: #ececef;
+  --primary: #4fb0ea;
+  --primary-hover: #6cbff0;
+  --primary-foreground: #06121c;
+  --secondary: #1f1f23;
+  --secondary-foreground: #ececef;
+  --muted: #1f1f23;
+  --muted-foreground: #9b9ca5;
+  --accent: #232327;
+  --accent-foreground: #ececef;
+  --destructive: #f28b8b;
+  --destructive-foreground: #1f0808;
+  --destructive-soft: #321616;
+  --success: #11271a;
+  --success-foreground: #7fd6a1;
+  --warning: #2a210f;
+  --warning-foreground: #f0c46a;
+  --info: #10263a;
+  --border: #ffffff14;
+  --input: #ffffff1f;
+  --ring: #4fb0ea;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
