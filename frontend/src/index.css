@@ -1,0 +1,16 @@
+/*
+ * Style entry point.
+ * Tailwind is loaded without Preflight, and styles.css sits in a layer below
+ * utilities, so existing pages keep their look and new utility classes win.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@layer theme, base, legacy, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import './styles.css' layer(legacy);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Existing class names that are also Tailwind utilities: never generate these. */
+@source not inline('outline');
+@source not inline('ring');
