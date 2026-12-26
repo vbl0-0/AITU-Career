@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { chooseLanguage } from './select';
 
 const text = Object.fromEntries(['ru', 'kk', 'en'].map(language => [language,
   JSON.parse(readFileSync(resolve(`src/i18n/locales/${language}/translation.json`), 'utf8')) as Record<string, string>,
@@ -41,7 +42,7 @@ test('theme toggle is labelled in every interface language', async ({ page }) =>
   await guest(page);
   await page.goto('/login');
   for (const language of ['kk', 'en', 'ru']) {
-    await page.locator('.language-switcher select').selectOption(language);
+    await chooseLanguage(page, language);
     await page.getByRole('button', { name: text[language]['theme.dark'], exact: true }).click();
     await page.getByRole('button', { name: text[language]['theme.light'], exact: true }).click();
   }

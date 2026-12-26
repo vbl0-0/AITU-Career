@@ -39,6 +39,8 @@
   "common.next": "Келесі",
   "common.back": "Артқа",
   "common.noResults": "Ештеңе табылмады",
+  "common.search": "Іздеу",
+  "common.options": "Нұсқалар",
   "common.changeQuery": "Іздеу сұрауын өзгертіп көріңіз.",
   "common.emptyRecords": "Әзірге жазбалар жоқ",
   "common.sampleSize": "Іріктемедегі бос жұмыс орындары:",

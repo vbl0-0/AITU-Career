@@ -39,6 +39,8 @@
   "common.next": "Next",
   "common.back": "Back",
   "common.noResults": "No results found",
+  "common.search": "Search",
+  "common.options": "Options",
   "common.changeQuery": "Try a different search.",
   "common.emptyRecords": "No records yet",
   "common.sampleSize": "Vacancies in the sample:",

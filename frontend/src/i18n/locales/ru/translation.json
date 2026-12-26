@@ -39,6 +39,8 @@
   "common.next": "Далее",
   "common.back": "Назад",
   "common.noResults": "Ничего не найдено",
+  "common.search": "Поиск",
+  "common.options": "Варианты",
   "common.changeQuery": "Попробуй изменить запрос.",
   "common.emptyRecords": "Пока нет записей",
   "common.sampleSize": "Вакансий в выборке:",
