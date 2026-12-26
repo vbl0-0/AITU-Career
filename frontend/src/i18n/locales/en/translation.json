@@ -44,7 +44,6 @@
   "common.changeQuery": "Try a different search.",
   "common.emptyRecords": "No records yet",
   "common.sampleSize": "Vacancies in the sample:",
-  "common.open": "Open {{name}}",
   "common.editItem": "Edit {{name}}",
   "common.deleteItem": "Delete {{name}}",
   "common.confirmDelete": "Delete “{{name}}”?",

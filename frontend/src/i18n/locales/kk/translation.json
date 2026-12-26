@@ -44,7 +44,6 @@
   "common.changeQuery": "Іздеу сұрауын өзгертіп көріңіз.",
   "common.emptyRecords": "Әзірге жазбалар жоқ",
   "common.sampleSize": "Іріктемедегі бос жұмыс орындары:",
-  "common.open": "{{name}} ашу",
   "common.editItem": "{{name}} өңдеу",
   "common.deleteItem": "{{name}} жою",
   "common.confirmDelete": "«{{name}}» жойылсын ба?",

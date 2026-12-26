@@ -44,7 +44,6 @@
   "common.changeQuery": "Попробуй изменить запрос.",
   "common.emptyRecords": "Пока нет записей",
   "common.sampleSize": "Вакансий в выборке:",
-  "common.open": "Открыть {{name}}",
   "common.editItem": "Редактировать {{name}}",
   "common.deleteItem": "Удалить {{name}}",
   "common.confirmDelete": "Удалить «{{name}}»?",
