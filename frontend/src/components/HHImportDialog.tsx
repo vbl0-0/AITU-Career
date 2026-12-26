@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useI18n } from '../i18n';
 import { api } from '../services/api';
 import Modal from './Modal';
+import Select from './Select';
 import { ErrorBox, Field, Success } from './UI';
 
 type Result = { created: number; updated: number; unchanged: number; archived: number; skipped: number };
@@ -31,21 +32,21 @@ export default function HHImportDialog({ roles, categories, close, completed }: 
     {error && <ErrorBox message={error} />}
     {result && <Success message={t('admin.hhResult', result)} />}
     <form onSubmit={submit} className="editor-form">
-      <Field label={t('admin.hhMode')}><select value={mode} disabled={busy} onChange={event => { setMode(event.target.value); setResult(null); setError(''); }}>
+      <Field label={t('admin.hhMode')}><Select value={mode} disabled={busy} onChange={event => { setMode(event.target.value); setResult(null); setError(''); }}>
         <option value="import">{t('admin.hhImport')}</option><option value="sync">{t('admin.hhSync')}</option>
-      </select></Field>
+      </Select></Field>
       {mode === 'import' && <Field label={t('admin.hhQuery')}><input name="text" required minLength={2} maxLength={150} placeholder="Python OR FastAPI" disabled={busy} /></Field>}
       <div className="form-grid">
-        <Field label={t('admin.careerRole')}><select name="role_id" required={mode === 'import'} defaultValue="" disabled={busy}>
+        <Field label={t('admin.careerRole')}><Select name="role_id" required={mode === 'import'} defaultValue="" disabled={busy}>
           <option value="">{mode === 'sync' ? t('jobs.allDirections') : t('admin.selectRole')}</option>
           {roles.map(role => <option key={role.id} value={role.id}>{role.name}</option>)}
-        </select></Field>
-        {mode === 'import' && <><Field label={t('admin.jobCategory')}><select name="category_id" required defaultValue="" disabled={busy}>
+        </Select></Field>
+        {mode === 'import' && <><Field label={t('admin.jobCategory')}><Select name="category_id" required defaultValue="" disabled={busy}>
           <option value="" disabled>{t('common.selectCategory')}</option>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
-        </select></Field>
-          <Field label={t('admin.experienceLevel')}><select name="experience" defaultValue="noExperience" disabled={busy}>
+        </Select></Field>
+          <Field label={t('admin.experienceLevel')}><Select name="experience" defaultValue="noExperience" disabled={busy}>
             <option value="noExperience">{t('admin.hhNoExperience')}</option><option value="between1And3">{t('admin.hhJunior')}</option><option value="">{t('admin.hhAnyExperience')}</option>
-          </select></Field></>}
+          </Select></Field></>}
         <Field label={t('admin.hhLimit')}><input type="number" name="limit" min={1} max={20} defaultValue={10} required disabled={busy} /></Field>
       </div>
       <div className="form-actions"><button type="button" className="button outline" disabled={busy} onClick={close}>{t('common.close')}</button>

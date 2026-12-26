@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { chooseLanguage, languageNames, languageSelect } from './select';
 
 const text = Object.fromEntries(['ru', 'kk', 'en'].map(language => [language,
   JSON.parse(readFileSync(resolve(`src/i18n/locales/${language}/translation.json`), 'utf8')) as Record<string, string>,
@@ -22,7 +23,7 @@ test('vacancy salary handles every missing bound in all three interface language
   } }));
   await page.goto('/jobs/999');
   for (const language of ['ru', 'kk', 'en']) {
-    await page.locator('.language-switcher select').selectOption(language);
+    await chooseLanguage(page, language);
     const locale = { ru: 'ru-RU', kk: 'kk-KZ', en: 'en-GB' }[language];
     // Chromium and Node can ship different ICU data; use the browser's locale formatting.
     const numbers = await page.evaluate(locale => Object.fromEntries([0, 300000, 500000].map(value =>
@@ -35,7 +36,7 @@ test('vacancy salary handles every missing bound in all three interface language
         : `${min === null ? '…' : number(min)}–${max === null ? '…' : number(max)} KZT`;
       await expect(page.locator('.job-description > h2')).toHaveText(expected);
       await expect(page.locator('.job-description')).not.toContainText('undefined');
-      await expect(page.locator('.language-switcher select')).toHaveValue(language);
+      await expect(languageSelect(page)).toHaveText(languageNames[language]);
     }
   }
 });

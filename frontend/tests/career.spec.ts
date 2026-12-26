@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { chooseOption } from './select';
 
 const createdEmails: string[] = [];
 const createdJobTitles: string[] = [];
@@ -37,7 +38,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
   await expect(page.getByRole('heading', { name: 'Привет, E2E 👋' })).toBeVisible();
   await page.getByRole('link', { name: 'Мой профиль', exact: true }).click();
-  await page.getByLabel('Желаемая роль').selectOption({ label: 'Backend Developer' });
+  await chooseOption(page.getByLabel('Желаемая роль'), 'Backend Developer');
   await page.getByRole('button', { name: 'Сохранить профиль' }).click();
   await expect(page.getByText('Профиль обновлён.', { exact: true })).toBeVisible();
   await page.locator('.education-panel .panel-heading').getByRole('button', { name: 'Добавить', exact: true }).click();
@@ -47,8 +48,8 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('link', { name: 'Навыки', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить навык', exact: true }).click();
-  await page.getByLabel('Навык', { exact: true }).selectOption({ label: 'Python · Programming Languages' });
-  await page.getByLabel('Уровень владения').selectOption('2');
+  await chooseOption(page.getByLabel('Навык', { exact: true }), 'Python · Programming Languages');
+  await chooseOption(page.getByLabel('Уровень владения'), 'Средний');
   await page.getByRole('dialog').getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Python', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Вакансии', exact: true }).click();
@@ -65,7 +66,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   const analysisUrl = page.url();
   await page.getByRole('link', { name: 'Навыки', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить навык', exact: true }).click();
-  await page.getByLabel('Навык', { exact: true }).selectOption({ label: 'FastAPI · Frameworks' });
+  await chooseOption(page.getByLabel('Навык', { exact: true }), 'FastAPI · Frameworks');
   await page.getByRole('dialog').getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'FastAPI', exact: true })).toBeVisible();
   await page.goto(analysisUrl);
@@ -149,8 +150,8 @@ test('admin can create and update a vacancy through the interface', async ({ pag
   await page.getByLabel('Должность', { exact: true }).fill(title);
   await page.getByLabel('Компания', { exact: true }).fill('E2E Company');
   await page.getByLabel('Локация', { exact: true }).fill('Astana');
-  await page.getByLabel('Карьерная роль', { exact: true }).selectOption({ label: 'Backend Developer' });
-  await page.getByLabel('Категория вакансии', { exact: true }).selectOption({ label: 'Engineering' });
+  await chooseOption(page.getByLabel('Карьерная роль', { exact: true }), 'Backend Developer');
+  await chooseOption(page.getByLabel('Категория вакансии', { exact: true }), 'Engineering');
   await page.getByLabel('Описание', { exact: true }).fill('Python backend internship used for automated browser verification.');
   await page.getByRole('checkbox', { name: 'Python', exact: true }).check();
   await page.getByRole('dialog').getByRole('button', { name: 'Сохранить', exact: true }).click();
