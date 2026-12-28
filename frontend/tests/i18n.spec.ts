@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chooseLanguage, chooseOption, languageNames, languageSelect } from './select';
+import { openProfileMenu } from './navigation';
 const [kk, ru, en] = ['kk', 'ru', 'en'].map(language => JSON.parse(readFileSync(resolve(`src/i18n/locales/${language}/translation.json`), 'utf8')) as Record<string, string>);
 
 const dictionaries: Record<string, Record<string, string>> = { kk, ru, en };
@@ -73,7 +74,7 @@ test('profile edits, notifications and API enum values survive language changes 
   await expect(page.locator('.success[role="status"]')).toContainText(kk['profile.updated']);
   await chooseLanguage(page, 'en');
   await expect(page.locator('.success[role="status"]')).toContainText(en['profile.updated']);
-  await page.getByRole('button', { name: en['nav.logout'], exact: true }).click();
+  await (await openProfileMenu(page, 'en')).getByRole('button', { name: en['nav.logout'], exact: true }).click();
   await expect(page.getByRole('heading', { name: en['auth.welcome'] })).toBeVisible();
   await signIn(page);
   await page.goto('/dashboard');
