@@ -4,6 +4,7 @@ import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, LayoutDashboard, UserRound, Layers, FolderGit2, Award, BriefcaseBusiness, Search, Sparkles, Bookmark, ShieldCheck, LogOut, Menu, X, GraduationCap } from 'lucide-react';
 import { useAuth } from '../hooks/Auth';
 import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 
 
 
@@ -80,7 +81,7 @@ export default function Layout() {
     </aside>
     <div className="main-shell" inert={drawerOpen}>
       <header className="topbar"><div className="topbar-left"><button ref={menuButton} className="mobile-menu icon-button" aria-label={t('nav.openMenu')} aria-expanded={drawerOpen} aria-controls="career-navigation" onClick={() => setOpen(true)}><Menu size={21} /></button><span className="breadcrumb">{t('nav.path')} <span>/</span> AITU Career</span></div>
-        <div className="user-menu"><LanguageSwitcher /><span className="avatar">{user?.name?.slice(0, 1).toUpperCase()}</span><div><strong>{user?.name}</strong><small>{user?.role === 'admin' ? t('common.administrator') : t('nav.graduate')}</small></div><button className="icon-button" aria-label={t('nav.logout')} onClick={signout}><LogOut size={18} /></button></div>
+        <div className="user-menu"><LanguageSwitcher /><ThemeToggle /><span className="avatar">{user?.name?.slice(0, 1).toUpperCase()}</span><div><strong>{user?.name}</strong><small>{user?.role === 'admin' ? t('common.administrator') : t('nav.graduate')}</small></div><button className="icon-button" aria-label={t('nav.logout')} onClick={signout}><LogOut size={18} /></button></div>
       </header>
       {error && <div role="alert" className="error">{translateMessage(error)}</div>}
       <main id="main-content" className="page-content" tabIndex={-1}><Outlet /></main>

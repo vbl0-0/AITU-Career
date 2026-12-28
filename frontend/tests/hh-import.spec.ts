@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { chooseLanguage, chooseOption } from './select';
 
 const dictionary = Object.fromEntries(['ru', 'en', 'kk'].map(language => [language,
   JSON.parse(readFileSync(resolve(`src/i18n/locales/${language}/translation.json`), 'utf8')) as Record<string, string>,
@@ -31,13 +32,13 @@ test('admin can configure import and refresh, with localized access errors and p
   await page.getByRole('button', { name: dictionary.ru['admin.hhTitle'], exact: true }).click();
   const dialog = page.getByRole('dialog');
   await dialog.locator('input[name="text"]').fill('Python');
-  await dialog.locator('select[name="role_id"]').selectOption('1');
-  await dialog.locator('select[name="category_id"]').selectOption('1');
-  await dialog.locator('.language-switcher select').selectOption('kk');
+  await chooseOption(dialog.getByLabel(dictionary.ru['admin.careerRole']), 'Backend Developer');
+  await chooseOption(dialog.getByLabel(dictionary.ru['admin.jobCategory']), 'Engineering');
+  await chooseLanguage(dialog, 'kk');
   await expect(dialog.locator('input[name="text"]')).toHaveValue('Python');
   await dialog.getByRole('button', { name: dictionary.kk['admin.hhImport'], exact: true }).click();
   await expect(dialog.getByRole('alert')).toContainText(dictionary.kk['errors.hhAccess']);
-  await dialog.locator('.language-switcher select').selectOption('en');
+  await chooseLanguage(dialog, 'en');
   await expect(dialog.getByRole('alert')).toContainText(dictionary.en['errors.hhAccess']);
   expect(requests[0]).toEqual({ text: 'Python', role_id: 1, category_id: 1, limit: 10, area_id: '40', experience: 'noExperience' });
   result = true;
@@ -47,7 +48,7 @@ test('admin can configure import and refresh, with localized access errors and p
   await expect(dialog).toBeVisible();
   releaseImport!();
   await expect(dialog.locator('.success')).toContainText('Created: 1');
-  await dialog.getByLabel(dictionary.en['admin.hhMode']).selectOption('sync');
+  await chooseOption(dialog.getByLabel(dictionary.en['admin.hhMode']), dictionary.en['admin.hhSync']);
   await dialog.getByRole('button', { name: dictionary.en['admin.hhSync'], exact: true }).click();
   await expect(dialog.locator('.success')).toContainText('Closed: 1');
   await dialog.locator('.form-actions').getByRole('button', { name: dictionary.en['common.close'], exact: true }).click();
@@ -110,7 +111,7 @@ test('administrator edits imported requirements without replacing provider exper
   const dialog = page.getByRole('dialog');
   await expect(dialog.locator('[name="experience_level"]')).toHaveValue('No experience');
   await expect(dialog.locator('[name="employment_type"]')).toHaveValue('Flexible schedule');
-  await dialog.locator('.language-switcher select').selectOption('kk');
+  await chooseLanguage(dialog, 'kk');
   await dialog.getByRole('button', { name: dictionary.kk['common.save'], exact: true }).click();
   await expect(dialog).toHaveCount(0);
   expect(updated).toMatchObject({ experience_level: 'No experience', employment_type: 'Flexible schedule' });

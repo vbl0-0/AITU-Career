@@ -18,7 +18,7 @@ import Admin from './pages/Admin';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import LocalizedForms from './components/LocalizedForms';
 import { ConfirmProvider } from './components/ConfirmProvider';
-import './styles.css';
+import './index.css';
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
   state = { error: false };

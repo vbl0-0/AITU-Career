@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#102f4c" />
     <meta name="description" content="AITU Career — skills, vacancies and a clear path to a first job for Astana IT University students." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set the saved theme before first paint. Same key as src/hooks/useTheme.ts.
+      try { if (localStorage.getItem('aitu-career.theme') === 'dark') document.documentElement.classList.add('dark'); } catch { /* Storage may be unavailable. */ }
+    </script>
     <title>AITU Career — your next step</title>
   </head>
   <body>
