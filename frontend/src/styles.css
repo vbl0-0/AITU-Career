@@ -32,11 +32,10 @@ svg { flex-shrink: 0; }
 .icon-button.danger:hover { color: light-dark(#a44c4b, var(--destructive)); background: light-dark(#fff0ed, var(--destructive-soft)); }
 .icon-link { display: inline-flex; color: var(--legacy-primary); }
 .brand { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 20px; letter-spacing: -.6px; }
-.brand-symbol { width: 40px; height: 40px; background: var(--legacy-primary); color: var(--legacy-accent); display: flex; align-items: center; justify-content: center; border-radius: 12px; }
-.brand small { display: block; font-size: 7px; letter-spacing: 1.8px; margin-top: 3px; font-weight: 600; opacity: .5; }
+.brand-symbol { width: 40px; height: 40px; flex-shrink: 0; }
+.brand small { display: block; font-size: 11px; letter-spacing: 0; margin-top: 2px; font-weight: 500; opacity: .75; }
 .brand-thin { font-weight: 500; }
 .brand.light { color: #fff; }
-.brand.light .brand-symbol { background: #19426c; }
 .app-shell { display: flex; min-height: 100vh; }
 .sidebar { width: 245px; padding: 32px 21px 22px; background: #0e243a; color: #829ab2; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; z-index: 30; overflow-y: auto; }
 .sidebar-brand { margin-bottom: 45px; }
@@ -316,8 +315,7 @@ td small { display: block; font-size: 9px; color: light-dark(#5b7a98, var(--mute
 /* AITU service palette: blue actions, white surfaces and slate text. */
 .primary:hover { background: var(--legacy-primary-hover); }
 .sidebar, .auth-story, .landing-cta { background: #102f4c; }
-.brand-symbol, .art-center { background: var(--legacy-primary); color: light-dark(#fff, var(--primary-foreground)); }
-.brand.light .brand-symbol { background: #1c476b; color: #fff; }
+.art-center { background: var(--legacy-primary); color: light-dark(#fff, var(--primary-foreground)); }
 .nav-link.active { background: var(--legacy-accent); color: #103f6b; }
 .hero h1 em, .panel-heading a, .section-heading a, .inline-link, .auth-switch a { color: var(--legacy-primary); }
 .landing, .auth-main { background: light-dark(#fff, var(--background)); }
@@ -496,7 +494,10 @@ input:focus, textarea:focus { border-color: var(--legacy-primary); box-shadow: 0
 
 /* Language controls remain available on public, authentication and protected pages. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.language-switcher { display: inline-flex; align-items: center; gap: 6px; color: light-dark(#29445f, var(--foreground)); background: light-dark(#fff, var(--card)); border: 1px solid var(--legacy-border); border-radius: 8px; padding: 0 9px; min-height: 38px; flex-shrink: 0; }
+/* The globe sits on top of the trigger, so the whole pill is clickable. */
+.language-switcher { position: relative; display: inline-flex; color: var(--foreground); background: var(--card); border: 1px solid var(--legacy-border); border-radius: 999px; min-height: 44px; flex-shrink: 0; }
+.language-switcher:hover { background: var(--muted); }
+.language-switcher > svg { position: absolute; left: 13px; top: 50%; z-index: 1; transform: translateY(-50%); pointer-events: none; }
 .language-switcher:focus-within { outline: 3px solid var(--legacy-primary); outline-offset: 3px; }
 .auth-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .auth-toolbar .back-link { margin-bottom: 0; }
@@ -518,7 +519,6 @@ input:focus, textarea:focus { border-color: var(--legacy-primary); box-shadow: 0
   .landing-header .button { padding: 10px 12px; }
   .user-menu { gap: 6px; }
   .user-menu > .language-switcher { margin-right: 0; }
-  .language-switcher { padding: 0 6px; }
   .dashboard .page-title .button { white-space: normal; }
   .recommendation-row { flex-wrap: wrap; }
   .recommendation-row > div { min-width: 0; }

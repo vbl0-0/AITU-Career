@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chooseOption } from './select';
+import { openProfileMenu } from './navigation';
 
 const createdEmails: string[] = [];
 const createdJobTitles: string[] = [];
@@ -37,7 +38,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await page.getByLabel('Пароль').fill('Test-only-password-42!');
   await page.getByRole('button', { name: 'Создать аккаунт' }).click();
   await expect(page.getByRole('heading', { name: 'Привет, E2E 👋' })).toBeVisible();
-  await page.getByRole('link', { name: 'Мой профиль', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('link', { name: 'Мой профиль', exact: true }).click();
   await chooseOption(page.getByLabel('Желаемая роль'), 'Backend Developer');
   await page.getByRole('button', { name: 'Сохранить профиль' }).click();
   await expect(page.getByText('Профиль обновлён.', { exact: true })).toBeVisible();
@@ -46,7 +47,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await page.getByLabel('Год выпуска').fill('2026');
   await page.getByRole('dialog').getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Навыки', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('link', { name: 'Навыки', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить навык', exact: true }).click();
   await chooseOption(page.getByLabel('Навык', { exact: true }), 'Python · Programming Languages');
   await chooseOption(page.getByLabel('Уровень владения'), 'Средний');
@@ -64,7 +65,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await page.getByRole('link', { name: 'Подробный анализ' }).click();
   await expect(page.getByRole('heading', { name: 'Твоё соответствие вакансии' })).toBeVisible();
   const analysisUrl = page.url();
-  await page.getByRole('link', { name: 'Навыки', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('link', { name: 'Навыки', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить навык', exact: true }).click();
   await chooseOption(page.getByLabel('Навык', { exact: true }), 'FastAPI · Frameworks');
   await page.getByRole('dialog').getByRole('button', { name: 'Сохранить', exact: true }).click();
@@ -80,7 +81,7 @@ test('graduate completes profile, sees skill gaps, adds a skill and improves the
   await expect(page.getByRole('heading', { name: 'От навыков к карьере' })).toBeVisible();
   await page.getByRole('link', { name: 'Избранное', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Junior Python Backend Developer', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Выйти', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('button', { name: 'Выйти', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'С возвращением' })).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -115,7 +116,7 @@ test('portfolio projects, certificates and experience can be created, edited and
   await page.getByRole('button', { name: 'Удалить Updated Browser Project' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Удалить', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Updated Browser Project' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Сертификаты', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('link', { name: 'Сертификаты', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить сертификат', exact: true }).click();
   await page.getByLabel('Название сертификата').fill('Browser Certificate');
   await page.getByLabel('Организация', { exact: true }).fill('AITU Demo');
@@ -125,7 +126,7 @@ test('portfolio projects, certificates and experience can be created, edited and
   await page.getByRole('button', { name: 'Удалить Browser Certificate' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Удалить', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Browser Certificate' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'Опыт', exact: true }).click();
+  await (await openProfileMenu(page)).getByRole('link', { name: 'Опыт', exact: true }).click();
   await page.getByRole('button', { name: 'Добавить опыт', exact: true }).click();
   await page.getByLabel('Компания', { exact: true }).fill('Browser Demo Lab');
   await page.getByLabel('Должность', { exact: true }).fill('Python Intern');
